@@ -29,7 +29,8 @@ export async function launch(slug) {
 }
 
 /**
- * The first free directories, by rank, that hold none of the listings.
+ * Free directories that hold none of the listings. Those with a recorded form come first, then the
+ * highest rank.
  * @param {string[]} listings
  * @param {number} count
  * @returns {Promise<Directory[]>}
@@ -41,6 +42,9 @@ export async function nextDirectories(listings, count) {
   return body.directories
     .filter((/** @type {Directory} */ row) => row.listing === "free" && ["form_recorded", "unchecked"].includes(row.status))
     .filter((/** @type {Directory} */ row) => !used.some((host) => host === row.domain || host.endsWith(`.${row.domain}`)))
-    .sort((/** @type {Directory} */ a, /** @type {Directory} */ b) => (b.rank ?? -1) - (a.rank ?? -1))
+    .sort(
+      (/** @type {Directory} */ a, /** @type {Directory} */ b) =>
+        Number(b.status === "form_recorded") - Number(a.status === "form_recorded") || (b.rank ?? -1) - (a.rank ?? -1),
+    )
     .slice(0, count);
 }
