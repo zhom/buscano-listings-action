@@ -30,7 +30,10 @@ jobs:
           domain: github.com
           listings: |
             https://www.saashub.com/github
-            https://github.com/about
+            https://alternativeto.net/software/github/about/
+            https://stackshare.io/github
+            https://en.wikipedia.org/wiki/GitHub
+            https://www.producthunt.com/products/github
       - run: test "$LIVE" -ge 1
         env:
           LIVE: ${{ steps.check.outputs.live }}
