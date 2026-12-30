@@ -1,5 +1,5 @@
 /**
- * @typedef {{ name: string, domain: string, listing: string, status: string, rank: number | null, submit_url: string, page: string }} Directory
+ * @typedef {{ name: string, domain: string, listing: string, status: string, rank: number | null, submit_url: string, submit_url_is_home: boolean, page: string }} Directory
  */
 
 const SITE = "https://buscano.com";
@@ -28,9 +28,11 @@ export async function launch(slug) {
   };
 }
 
+/** How much is known about where to submit: the form, a page for it, or only the site. @param {Directory} row */
+const known = (row) => (row.status === "form_recorded" ? 2 : row.submit_url_is_home ? 0 : 1);
+
 /**
- * Free directories that hold none of the listings. Those with a recorded form come first, then the
- * highest rank.
+ * Free directories that hold none of the listings, the best known first, then the highest rank.
  * @param {string[]} listings
  * @param {number} count
  * @returns {Promise<Directory[]>}
@@ -44,7 +46,7 @@ export async function nextDirectories(listings, count) {
     .filter((/** @type {Directory} */ row) => !used.some((host) => host === row.domain || host.endsWith(`.${row.domain}`)))
     .sort(
       (/** @type {Directory} */ a, /** @type {Directory} */ b) =>
-        Number(b.status === "form_recorded") - Number(a.status === "form_recorded") || (b.rank ?? -1) - (a.rank ?? -1),
+        known(b) - known(a) || (b.rank ?? -1) - (a.rank ?? -1),
     )
     .slice(0, count);
 }
