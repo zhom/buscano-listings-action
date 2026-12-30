@@ -1,6 +1,6 @@
 {
   "name": "buscano-listings-action",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "GitHub Action that checks that each directory that lists your product still links to it",
   "homepage": "https://buscano.com/integrations/github-action",
