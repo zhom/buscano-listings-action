@@ -1,0 +1,29 @@
+name: Check directory listings
+description: "Checks that each directory that lists your product still links to it, and opens an issue when a listing is gone."
+author: Buscano
+branding:
+  icon: check-square
+  color: green
+inputs:
+  launch:
+    description: "The name in your Buscano launch address, for example `acme` in buscano.com/l/acme. Its proof wall gives the listings and the domain."
+  listings:
+    description: The addresses of your listing pages, one on each line.
+  domain:
+    description: "Your product's domain, for example `acme.com`. Necessary only without `launch`."
+  mode:
+    description: "`issue` keeps one issue with the listings that are gone. `check` fails the job."
+    default: issue
+  token:
+    description: Writes the issue.
+    default: ${{ github.token }}
+outputs:
+  live:
+    description: The number of listings that link to your product.
+  lost:
+    description: The number of listings that are gone or have no link.
+  results:
+    description: "All results as JSON: url, state, rel."
+runs:
+  using: node24
+  main: src/main.mjs

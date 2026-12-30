@@ -1,0 +1,18 @@
+{
+  "name": "buscano-listings-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action that checks that each directory that lists your product still links to it",
+  "homepage": "https://buscano.com/integrations/github-action",
+  "repository": "github:zhom/buscano-listings-action",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "tsc",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
